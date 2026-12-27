@@ -7,11 +7,14 @@ Claude Code reads this file at the start of each session. Any other assistant: r
 
 - `Googlesheets.py`: Streamlit dashboard. Reads the sheet; never writes the History tab
   (the Apps Script `appendHoldingsValue` is the only writer, weekly).
+- `pages/T212_update.py`: Streamlit page that updates Transactions and Holdings (cash, units,
+  average cost) from the Trading 212 API. Shows a preview; writes only when Adam clicks the button.
+- `t212_api.py`: API and sheet code behind that page. Reuses helpers from `import_t212.py`.
 - `import_t212.py`: imports Trading 212 CSV exports into the Transactions tab.
 - `add_transactions.py`: adds rows prepared from broker documents (contract notes, tax
   certificates) to the Transactions tab. Reuses helpers from `import_t212.py`.
-- `.claude/skills/`: step-by-step procedures (`t212-import`, `portfolio-documents`).
-  Also read by GitHub Copilot.
+- `.claude/skills/`: step-by-step procedures (`t212-import`, `portfolio-documents`,
+  `holdings-rows`). Also read by GitHub Copilot.
 
 ## Never
 
